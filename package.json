@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-zumarkdown",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "n8n node for ZuMarkdown: YouTube videos, podcast episodes (Spotify, Apple Podcasts) and audio files as AI-ready Markdown with summary, chapters and transcript.",
   "license": "MIT",
   "homepage": "https://zumarkdown.de",

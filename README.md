@@ -54,7 +54,7 @@ Form Trigger with a field for a link → **ZuMarkdown: YouTube to Markdown** wit
 
 ## Pricing
 
-Conversions are paid with ZuMarkdown credits: 10 credits cost 2.99 EUR, with no subscription, and credits never expire. See [zumarkdown.de/#preise](https://zumarkdown.de/#preise).
+The first conversion each day is free (a YouTube video, or audio up to 10 minutes). After that, conversions are paid with ZuMarkdown credits: 10 credits cost 2.99 EUR, with no subscription, and credits never expire. See [zumarkdown.de/#preise](https://zumarkdown.de/#preise).
 
 ## Resources
 

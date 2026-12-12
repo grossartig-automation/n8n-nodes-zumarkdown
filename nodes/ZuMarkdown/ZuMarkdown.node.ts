@@ -56,7 +56,7 @@ export class ZuMarkdown implements INodeType {
 						value: 'youtube',
 						action: 'Convert a video to markdown',
 						description:
-							'Summary, key points, chapters with timestamps and the full transcript from the video captions. Costs 1 credit.',
+							'Summary, key points, chapters with timestamps and the full transcript from the video captions. The first conversion each day is free, then 1 credit.',
 						routing: {
 							request: { method: 'POST', url: '/api/v1/youtube' },
 							send: { preSend: [allowLongConversion] },
@@ -67,7 +67,7 @@ export class ZuMarkdown implements INodeType {
 						value: 'audio',
 						action: 'Convert a podcast episode or audio file to markdown',
 						description:
-							'Spotify or Apple Podcasts episode, or a link to an audio or video file. Costs 1 credit per started hour.',
+							'Spotify or Apple Podcasts episode, or a link to an audio or video file. Free once a day up to 10 minutes, otherwise 1 credit per started hour.',
 						routing: {
 							request: { method: 'POST', url: '/api/v1/audio' },
 							send: { preSend: [allowLongConversion] },

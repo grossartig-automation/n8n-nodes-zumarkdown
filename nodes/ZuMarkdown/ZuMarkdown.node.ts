@@ -1,7 +1,24 @@
-import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
+import {
+	NodeConnectionTypes,
+	type IExecuteSingleFunctions,
+	type IHttpRequestOptions,
+	type INodeType,
+	type INodeTypeDescription,
+} from 'n8n-workflow';
 
 // Umwandlungen dauern: YouTube meist unter einer Minute, lange Audiodateien einige Minuten.
 const TEN_MINUTES = 10 * 60 * 1000;
+
+// n8n setzt bei deklarativen Knoten nach dem Routing pauschal 5 Minuten (oder den Wert aus
+// den Knoten-Optionen). preSend läuft danach: ohne eigene Angabe warten wir 10 Minuten.
+async function allowLongConversion(
+	this: IExecuteSingleFunctions,
+	requestOptions: IHttpRequestOptions,
+): Promise<IHttpRequestOptions> {
+	const { timeout } = this.getNodeParameter('requestOptions', {}) as { timeout?: number };
+	if (!timeout) requestOptions.timeout = TEN_MINUTES;
+	return requestOptions;
+}
 
 export class ZuMarkdown implements INodeType {
 	description: INodeTypeDescription = {
@@ -41,7 +58,8 @@ export class ZuMarkdown implements INodeType {
 						description:
 							'Summary, key points, chapters with timestamps and the full transcript from the video captions. Costs 1 credit.',
 						routing: {
-							request: { method: 'POST', url: '/api/v1/youtube', timeout: TEN_MINUTES },
+							request: { method: 'POST', url: '/api/v1/youtube' },
+							send: { preSend: [allowLongConversion] },
 						},
 					},
 					{
@@ -51,7 +69,8 @@ export class ZuMarkdown implements INodeType {
 						description:
 							'Spotify or Apple Podcasts episode, or a link to an audio or video file. Costs 1 credit per started hour.',
 						routing: {
-							request: { method: 'POST', url: '/api/v1/audio', timeout: TEN_MINUTES },
+							request: { method: 'POST', url: '/api/v1/audio' },
+							send: { preSend: [allowLongConversion] },
 						},
 					},
 					{

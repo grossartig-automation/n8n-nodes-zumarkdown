@@ -16,6 +16,13 @@ export class ZuMarkdownApi implements ICredentialType {
 
 	properties: INodeProperties[] = [
 		{
+			displayName:
+				'No key yet? <a href="https://zumarkdown.de/#mcp" target="_blank">Get your free key on zumarkdown.de</a>. Log in with your email, click "Schlüssel erzeugen", copy the key and paste it below.',
+			name: 'getKeyNotice',
+			type: 'notice',
+			default: '',
+		},
+		{
 			displayName: 'API Key',
 			name: 'apiKey',
 			type: 'string',
@@ -23,7 +30,7 @@ export class ZuMarkdownApi implements ICredentialType {
 			required: true,
 			default: '',
 			description:
-				'Your personal key from zumarkdown.de: log in, open "MCP" in the menu and click "Schlüssel erzeugen". It starts with zmd_.',
+				'Your personal key from <a href="https://zumarkdown.de/#mcp" target="_blank">zumarkdown.de</a>. It starts with zmd_.',
 		},
 	];
 

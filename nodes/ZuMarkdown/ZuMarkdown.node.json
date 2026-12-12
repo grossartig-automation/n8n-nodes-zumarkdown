@@ -1,0 +1,36 @@
+{
+	"node": "n8n-nodes-zumarkdown.zuMarkdown",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Utility"],
+	"alias": [
+		"YouTube",
+		"Video",
+		"Transcript",
+		"Transcription",
+		"Subtitles",
+		"Captions",
+		"Markdown",
+		"Summary",
+		"Podcast",
+		"Spotify",
+		"Apple Podcasts",
+		"Audio",
+		"Speech to Text",
+		"Meeting",
+		"Obsidian",
+		"NotebookLM"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/grossartig-automation/n8n-nodes-zumarkdown?tab=readme-ov-file#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/grossartig-automation/n8n-nodes-zumarkdown?tab=readme-ov-file"
+			}
+		]
+	}
+}
